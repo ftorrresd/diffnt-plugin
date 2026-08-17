@@ -9,55 +9,16 @@ line-accurate jumps from the "All changes" summary.
 - `client.js` — the Client half (`code.client` value).
 - `manifest.json` — the `cordis_define` arguments for the first version.
 
----
+## Install
 
-## How dynamic plugins work (read first)
+Open a DeepSeek Harness and send this message to the agent:
 
-Dynamic Cordis plugins are **session-owned and process-local**: they live only
-in the running harness process and are **lost when the harness restarts**.
-Installation therefore means two things:
-
-1. Keep these source files somewhere durable (this folder, ideally in git).
-2. Load the plugin into a session whenever the harness has (re)started —
-   this is two tool calls the harness agent performs for you.
-
----
-
-## Installation (one-time)
-
-### 1. Put the source somewhere durable
-
-The plugin is plain source — copy the folder anywhere:
-
-```bash
-cp -r diffnt-plugin ~/diffnt-plugin        # example: your home directory
-cd ~/diffnt-plugin && git init && git add -A \
-  && git commit -m "diffnt-plugin source"  # optional: version it
 ```
-
-No build step, no dependencies — the files are consumed as-is.
-
-### 2. (Optional) Commit it to a repo
-
-```bash
-git remote add origin <your-remote-url>
-git push -u origin main
+Define and run the diffnt plugin from the https://github.com/ftorrresd/diffnt-plugin: read
+`host.js` as `code.host` and `client.js` as `code.client`, name it
+"Code Diffs", use plugin kind "new" with idPrefix "diffnt", then activate
+it with cordis_run.
 ```
-
-A solo user can skip the remote; a local git repo or even the bare folder is
-enough.
-
----
-
-## Loading into a session
-
-Open a DeepSeek Harness session whose workspace is (or contains) the plugin
-folder, then send the agent this message:
-
-> Define and run the diffnt plugin from the `diffnt-plugin` folder: read
-> `host.js` as `code.host` and `client.js` as `code.client`, name it
-> "Code Diffs", use plugin kind "new" with idPrefix "diffnt", then activate
-> it with cordis_run.
 
 The agent will:
 
@@ -80,7 +41,19 @@ Click it: you should see the file tree and the "All changes" diff summary.
 
 ---
 
-## Updating the plugin (same session)
+## How dynamic plugins work 
+
+Dynamic Cordis plugins are **session-owned and process-local**: they live only
+in the running harness process and are **lost when the harness restarts**.
+Installation therefore means two things:
+
+1. Keep these source files somewhere durable (this folder, ideally in git).
+2. Load the plugin into a session whenever the harness has (re)started —
+   this is two tool calls the harness agent performs for you.
+
+---
+
+## Updating the plugin 
 
 Plugin versions are immutable Packages under one Plugin. To ship a change:
 
