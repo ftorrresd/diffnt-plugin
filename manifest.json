@@ -1,0 +1,14 @@
+{
+  "plugin": { "kind": "new", "idPrefix": "diffnt" },
+  "name": "Code Diffs",
+  "purpose": "Fully self-contained diff viewer: file tree with changed-only/all toggle, whole-file per-file view, stacked/side-by-side diff modes against HEAD, syntax highlighting, and line-accurate jumps from the All changes summary.",
+  "code": {
+    "host": "(read host.js — the tool call cannot embed file contents)",
+    "client": "(read client.js — the tool call cannot embed file contents)"
+  },
+  "notes": {
+    "activation": "cordis_run with the returned pluginId/packageId, mode run for the first activation, mode update for later packages.",
+    "versionPolicy": "Every code change must append a new immutable Package via cordis_define(kind existing, pluginId) — never overwrite an old one.",
+    "soloWorkflow": "To update: edit host.js/client.js here, commit, then ask the harness agent to define a new Package from the changed file and cordis_run update."
+  }
+}
